@@ -92,7 +92,6 @@ export default function Footer() {
         </div>
         <ul className="flex gap-6">
           <li><Link href="/privacy/" className="hover:text-white">Privacy policy</Link></li>
-          <li><a href={site.clientLogin} className="hover:text-white">Partner Portal</a></li>
         </ul>
       </div>
     </footer>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/lib/site";
+import { nav } from "@/lib/site";
 import Logo from "./Logo";
 import NavSpotlight from "./NavSpotlight";
 
@@ -53,9 +53,6 @@ export default function Nav() {
         </ul>
 
         <div className="hidden items-center gap-6 lg:flex">
-          <a href={site.clientLogin} className="text-[0.9375rem] text-on-dark-muted hover:text-white">
-            Partner Portal
-          </a>
           <Link
             ref={ctaRef}
             href="/contact/"
@@ -93,9 +90,6 @@ export default function Nav() {
             <Link href="/contact/" className="rounded-full border border-white px-5 py-3 font-semibold text-white">
               Request quotes
             </Link>
-            <a href={site.clientLogin} className="rounded-full border border-white/25 px-5 py-3 text-white">
-              Partner Portal
-            </a>
           </li>
         </ul>
       </div>

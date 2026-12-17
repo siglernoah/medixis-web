@@ -18,7 +18,6 @@ export const site = {
   city: "Copenhagen",
   country: "Denmark",
   countryCode: "DK",
-  clientLogin: "https://medixisgroup.com/partner-portal",
   registration: {
     state: "Wyoming, USA",
     filingId: "2026-002124541",
