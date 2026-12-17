@@ -36,7 +36,7 @@ const orgJsonLd = {
   email: site.email,
   telephone: site.phone,
   description: site.description,
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.countryCode },
+  address: { "@type": "PostalAddress", addressCountry: site.countryCode },
   areaServed: "Europe",
   logo: `${site.url}/icon.svg`,
   founder: { "@type": "Person", name: "Jonas Jorgensen", jobTitle: "Founder & CEO" },

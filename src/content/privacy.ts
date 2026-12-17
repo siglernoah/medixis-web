@@ -92,7 +92,7 @@ export const privacySections: { n: number; title: string; blocks: Block[] }[] = 
   },
   {
     n: 8, title: "International transfers", blocks: [
-      { p: "8.1 Medixis is established in the United States, and our team members, partners and suppliers are located in several countries, including countries outside the European Economic Area (“EEA”) such as the United States and Morocco. Personal data may therefore be transferred to and processed in countries whose laws may not provide the same level of protection as the laws of the EEA." },
+      { p: "8.1 Medixis is established in the United States, and our team members, partners and suppliers are located in several countries, including countries outside the European Economic Area (“EEA”) such as the United States, Switzerland and Nigeria. Personal data may therefore be transferred to and processed in countries whose laws may not provide the same level of protection as the laws of the EEA." },
       { p: "8.2 Where personal data is transferred outside the EEA, we ensure that the transfer is subject to an appropriate safeguard, namely:" },
       { list: [
         "(a) an adequacy decision of the European Commission in respect of the destination country, including, for transfers to the United States, the EU-US Data Privacy Framework where the recipient is certified under it;",

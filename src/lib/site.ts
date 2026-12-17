@@ -15,9 +15,9 @@ export const site = {
   email: "contact@medixisgroup.com",
   phone: "+45 93 90 36 60",
   phoneHref: "+4593903660",
-  city: "Copenhagen",
-  country: "Denmark",
-  countryCode: "DK",
+  // Home base. No city confirmed yet, so only the country is shown.
+  country: "Switzerland",
+  countryCode: "CH",
   registration: {
     state: "Wyoming, USA",
     filingId: "2026-002124541",
@@ -119,7 +119,7 @@ export const standFor = {
     },
     {
       title: "Better equipment where it matters most",
-      body: "Small clinics in growing healthcare markets are often underserved by large distributors. We want to change that, from independent practices in Europe to private clinics in West and North Africa.",
+      body: "Small clinics in growing healthcare markets are often underserved by large distributors. We want to change that, from independent practices in Europe to private clinics in West Africa.",
       practice: "We work markets where we can make a real difference, and we build long-term relationships rather than chasing one-off sales.",
     },
   ],
@@ -199,7 +199,7 @@ export const whoWeAre = {
     "We bring a business perspective to medical equipment sourcing. That means looking at the purchase in the context of the organisation making it: its plans, budget, timeline and operational needs. We use that understanding to help identify suitable suppliers and bring clarity to the commercial details behind their quotations.",
     "For us, the objective is to help the provider make a well-informed decision about the agreement as a whole: an agreement that works for the patients, people and organisation relying on it.",
     "We are paid by suppliers, through a commission on completed purchases, so the service is free for clinics. We say that plainly because trust depends on it: a sourcing partner is only useful if the clinic can see how it works.",
-    "Medixis is founder-led and works as a distributed team, headquartered in Copenhagen, Denmark. Our founders, Jonas Jorgensen and Noah Sigler, are directly involved in the work, so clinics deal with the people accountable for their requests.",
+    "Medixis is founder-led and works as a distributed team, with its home base in Switzerland. Our founders, Jonas Jorgensen and Noah Sigler, are directly involved in the work, so clinics deal with the people accountable for their requests.",
   ],
 };
 

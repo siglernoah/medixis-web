@@ -70,8 +70,8 @@ export default function Contact() {
               <a href={`tel:${site.phoneHref}`} className="mt-2 block text-xl font-semibold text-ink hover:text-accent">{site.phone}</a>
             </div>
             <div>
-              <h2 className="text-small font-semibold text-muted">Headquarters</h2>
-              <p className="mt-2 text-xl font-semibold text-ink">{site.city}, {site.country}</p>
+              <h2 className="text-small font-semibold text-muted">Home base</h2>
+              <p className="mt-2 text-xl font-semibold text-ink">{site.country}</p>
             </div>
           </aside>
         </div>
