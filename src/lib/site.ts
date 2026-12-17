@@ -226,7 +226,7 @@ export const story = [
 
 // Where Medixis works: shown when a region on the About-page globe is clicked.
 // Figures supplied by Medixis (Nov 2026), with the sources Medixis provided.
-export type RegionId = "denmark" | "eastern-europe" | "morocco" | "nigeria";
+export type RegionId = "switzerland" | "netherlands" | "denmark" | "nigeria";
 export const regions: {
   id: RegionId;
   name: string;
@@ -238,9 +238,33 @@ export const regions: {
   sources: { label: string; url: string; note: string }[];
 }[] = [
   {
+    id: "switzerland",
+    name: "Switzerland",
+    detail: "Home base",
+    center: [8.2, 46.8],
+    radius: 2.8,
+    countryIds: ["756"],
+    text: [
+      "Switzerland is the home base of Medixis.",
+    ],
+    sources: [],
+  },
+  {
+    id: "netherlands",
+    name: "Netherlands",
+    detail: "Country of operation",
+    center: [5.4, 52.2],
+    radius: 2.4,
+    countryIds: ["528"],
+    text: [
+      "The Netherlands is one of our countries of operation, alongside Denmark.",
+    ],
+    sources: [],
+  },
+  {
     id: "denmark",
     name: "Denmark",
-    detail: "Headquarters, Copenhagen",
+    detail: "Country of operation",
     center: [10.4, 56.1],
     radius: 3.4,
     countryIds: ["208"],
@@ -253,41 +277,9 @@ export const regions: {
     ],
   },
   {
-    id: "eastern-europe",
-    name: "Eastern Europe",
-    detail: "Poland, Romania, Bulgaria, Latvia",
-    center: [23.8, 50.2],
-    radius: 10.5,
-    countryIds: ["616", "642", "100", "428"],
-    text: [
-      "More and more people in the region are paying for private care. Poland’s private healthcare market was close to PLN 90 billion in 2024 and growing by double digits, and demand for private care in Romania has kept rising with a growing, wealthier middle class.",
-      "That means a large pool of private clinics that could benefit from our service. Our focus in the region is Poland, Romania, Bulgaria and Latvia, and we started looking at it in November 2026.",
-    ],
-    sources: [
-      { label: "PZU Group Annual Report 2025 – Polish health care sector", url: "https://annualreport2025.pzu.pl/en/about-pzu-group/environment/polish-health-care-sector-compared-to-europe/", note: "Poland: about PLN 90B private market in 2024, double-digit growth (figures from PMR Market Experts)" },
-      { label: "bne IntelliNews – The new No. 1 in Romania’s private medical sector", url: "https://intellinews.com/the-new-no-1-in-romania-s-private-medical-sector-207709", note: "Romania: demand rising with a wealthier middle class" },
-    ],
-  },
-  {
-    id: "morocco",
-    name: "Morocco",
-    detail: "North Africa",
-    center: [-6.6, 31.6],
-    radius: 6.5,
-    countryIds: ["504"],
-    text: [
-      "Morocco has more than 400 private clinics, mostly in the Casablanca-Settat and Rabat-Salé-Kénitra regions, and the private sector is growing alongside government investment in healthcare.",
-      "We work with suppliers that have local distribution in place. Importing or selling used or refurbished medical equipment is not permitted in Morocco, so we source only new equipment there. We’ve been looking into Morocco since June 2026.",
-    ],
-    sources: [
-      { label: "U.S. ITA – Morocco Country Commercial Guide: Healthcare", url: "https://www.trade.gov/country-commercial-guides/morocco-healthcare", note: "400+ private clinics, Casablanca and Rabat regions" },
-      { label: "Mobility Foresights – Morocco Medical Devices Market 2024–2030", url: "https://mobilityforesights.com/product/morocco-medical-devices-market", note: "Ban on importing or selling used or refurbished equipment" },
-    ],
-  },
-  {
     id: "nigeria",
     name: "Nigeria",
-    detail: "West Africa",
+    detail: "Target market",
     center: [8.2, 9.3],
     radius: 6.8,
     countryIds: ["566"],

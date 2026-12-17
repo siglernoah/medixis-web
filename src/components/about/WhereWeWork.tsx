@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Globe from "@/components/Globe";
 import Reveal from "@/components/Reveal";
 import MagneticButton, { Arrow } from "@/components/MagneticButton";
-import { regions, site, story, type RegionId } from "@/lib/site";
+import { regions, story, type RegionId } from "@/lib/site";
 
 /**
  * About page: story + where we work. Clicking a region pushes the section's content away while the
@@ -79,7 +79,7 @@ export default function WhereWeWork() {
           <div className="space-y-6" style={away(140, 0, 40)}>
             <Reveal>
               <p className="text-lead text-ink">
-                We work as a distributed team, headquartered in {site.city}, with operations across Eastern Europe, Morocco and Nigeria.
+                We work as a distributed team with our home base in Switzerland, operations in the Netherlands and Denmark, and Nigeria as our target market.
               </p>
             </Reveal>
             {story.map((para, i) => (
@@ -124,7 +124,7 @@ export default function WhereWeWork() {
             <div className="mt-5 space-y-4 text-[1rem] leading-relaxed">
               {region.text.map((t, i) => <p key={i}>{t}</p>)}
             </div>
-            <div className="mt-6 border-t border-white/15 pt-5">
+            {region.sources.length > 0 && <div className="mt-6 border-t border-white/15 pt-5">
               <h4 className="text-small font-semibold text-white">Sources</h4>
               <ul className="mt-3 space-y-3 text-small">
                 {region.sources.map((src) => (
@@ -136,7 +136,7 @@ export default function WhereWeWork() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div>}
             <div className="mt-6 flex flex-wrap gap-2 border-t border-white/15 pt-5" aria-label="Other regions">
               {regions.filter((r) => r.id !== region.id).map((r) => (
                 <button key={r.id} type="button" onClick={() => setSelected(r.id)} className="rounded-full border border-white/20 px-4 py-2 text-small text-white hover:border-white/60">

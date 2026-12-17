@@ -28,21 +28,19 @@ const RIM = "110, 155, 215";
 const LABEL_HALO = "6, 14, 28";
 
 const P = {
-  dk: [12.57, 55.68] as LonLat, pl: [21.01, 52.23] as LonLat, lv: [24.11, 56.95] as LonLat,
-  ro: [26.1, 44.43] as LonLat, bg: [23.32, 42.7] as LonLat, ma: [-6.83, 34.02] as LonLat, ng: [7.4, 9.08] as LonLat,
+  ch: [8.2, 46.8] as LonLat,   // Switzerland
+  nl: [5.3, 52.2] as LonLat,   // Netherlands
+  dk: [10.0, 56.0] as LonLat,  // Denmark
+  ng: [8.0, 9.6] as LonLat,    // Nigeria
 };
-const EE_CENTER: LonLat = [23.6, 49.8];
 const POINTS: { at: LonLat; region: RegionId; label: string; hub?: boolean; small?: boolean; left?: boolean }[] = [
-  { at: P.dk, region: "denmark", label: "Denmark · HQ", hub: true, left: true },
-  { at: P.pl, region: "eastern-europe", label: "Poland", small: true },
-  { at: P.lv, region: "eastern-europe", label: "Latvia", small: true },
-  { at: P.ro, region: "eastern-europe", label: "Romania", small: true },
-  { at: P.bg, region: "eastern-europe", label: "Bulgaria", small: true, left: true },
-  { at: P.ma, region: "morocco", label: "Morocco" },
-  { at: P.ng, region: "nigeria", label: "Nigeria" },
+  { at: P.ch, region: "switzerland", label: "Switzerland · Home base", hub: true, left: true },
+  { at: P.nl, region: "netherlands", label: "Netherlands · Operations", left: true },
+  { at: P.dk, region: "denmark", label: "Denmark · Operations" },
+  { at: P.ng, region: "nigeria", label: "Nigeria · Target market" },
 ];
-const MAIN_LINKS: [LonLat, LonLat][] = [[P.dk, P.pl], [P.dk, P.ma], [P.dk, P.ng], [P.ma, P.ng]];
-const MINOR_LINKS: [LonLat, LonLat][] = [[P.lv, P.pl], [P.pl, P.ro], [P.ro, P.bg], [P.pl, P.bg], [P.lv, P.ro]];
+const MAIN_LINKS: [LonLat, LonLat][] = [[P.ch, P.nl], [P.ch, P.dk], [P.ch, P.ng]];
+const MINOR_LINKS: [LonLat, LonLat][] = [[P.nl, P.dk]];
 const COUNTRY_TO_REGION = new Map<string, RegionId>();
 regions.forEach((r) => r.countryIds.forEach((id) => COUNTRY_TO_REGION.set(id, r.id)));
 
@@ -135,8 +133,6 @@ export default function Globe({
     for (let lon = -180; lon < 180; lon += 15) { const p: LonLat[] = []; for (let lat = -90; lat <= 90; lat += 3) p.push([lon, lat]); grat.push(lonLatLine(p)); }
     const mainArcs = MAIN_LINKS.map(([a, b]) => arc(a, b, 0.16));
     const minorArcs = MINOR_LINKS.map(([a, b]) => arc(a, b, 0.05, 20));
-    const eeRing = ring(EE_CENTER, 9.5 * DEG);
-    const eeLabelAt = toVec([EE_CENTER[0] + 13, EE_CENTER[1] + 3]);
     const pointVecs = POINTS.map((p) => toVec(p.at));
     let countries: Country[] = [];
     let waves: { lon: number; lat: number; ph: number }[] = [];
@@ -280,12 +276,6 @@ export default function Globe({
         regionPaths.push({ id, path });
       });
 
-      // Eastern Europe ring (only at globe scale)
-      if (zoom < 2.5) {
-        const rF = new Path2D(); polyline(eeRing, rF, null);
-        ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = `rgba(${INK}, ${0.7 * farFade})`; ctx.stroke(rF); ctx.setLineDash([]);
-      }
-
       // links
       const mF = new Path2D(), mB = new Path2D(), nF = new Path2D(), nB = new Path2D();
       for (const a of mainArcs) polyline(a, mF, mB, true);
@@ -336,15 +326,6 @@ export default function Globe({
           ctx.textAlign = "left";
         }
       });
-      if (zoom < 2.5) {
-        pr(eeLabelAt[0], eeLabelAt[1], eeLabelAt[2], tmp);
-        if (tmp[2] > 0.15) {
-          ctx.font = `500 ${fs}px "IBM Plex Sans", system-ui, sans-serif`;
-          ctx.fillStyle = `rgba(${INK}, ${Math.min(1, tmp[2] * 2) * farFade})`;
-          ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeStyle = `rgba(${LABEL_HALO}, ${0.85 * farFade})`; ctx.strokeText("Eastern Europe", tmp[0], tmp[1]);
-          ctx.fillText("Eastern Europe", tmp[0], tmp[1]);
-        }
-      }
     };
 
     // ---------- animation loop
@@ -483,7 +464,7 @@ export default function Globe({
       <div
         ref={holder}
         role="img"
-        aria-label="Globe showing where Medixis operates: Denmark (headquarters in Copenhagen), Eastern Europe (Poland, Romania, Bulgaria and Latvia), Morocco and Nigeria. Use the list of locations to open each region."
+        aria-label="Globe showing where Medixis works: Switzerland (home base), the Netherlands and Denmark (countries of operation) and Nigeria (target market). Use the list of locations to open each one."
         className={`relative aspect-square w-full cursor-grab touch-pan-y select-none ${className}`}
       />
       {mounted && createPortal(
