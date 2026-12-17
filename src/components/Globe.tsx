@@ -24,6 +24,9 @@ const FLY_MS = 2800, BACK_MS = 2000;
 // Deep-navy globe with light linework and white Medixis details
 const LINE = "150, 185, 230";
 const INK = "255, 255, 255";
+const TURQ = "0, 166, 188";              // brand turquoise, used for the target market
+const TARGET: RegionId = "nigeria";
+const tone = (id: RegionId) => (id === TARGET ? TURQ : INK);
 const RIM = "110, 155, 215";
 const LABEL_HALO = "6, 14, 28";
 
@@ -271,8 +274,9 @@ export default function Globe({
       regionPaths = [];
       ours.forEach((path, id) => {
         const sel = focusId === id && mode !== "normal";
-        ctx.fillStyle = `rgba(${INK}, ${sel ? 0.18 : 0.1})`; ctx.fill(path);
-        ctx.lineWidth = sel ? 1.8 : 1.2; ctx.strokeStyle = `rgba(${INK}, 0.95)`; ctx.stroke(path);
+        const c = tone(id), target = id === TARGET;
+        ctx.fillStyle = `rgba(${c}, ${target ? (sel ? 0.34 : 0.26) : sel ? 0.18 : 0.1})`; ctx.fill(path);
+        ctx.lineWidth = sel ? 1.8 : 1.2; ctx.strokeStyle = `rgba(${c}, 0.95)`; ctx.stroke(path);
         regionPaths.push({ id, path });
       });
 
@@ -305,10 +309,11 @@ export default function Globe({
           return;
         }
         const r = p.hub ? 4.5 : p.small ? 2.6 : 3.6;
+        const pc = tone(p.region);
         const g = ctx.createRadialGradient(tmp[0], tmp[1], 0, tmp[0], tmp[1], r * 4);
-        g.addColorStop(0, `rgba(${INK}, 0.55)`); g.addColorStop(1, `rgba(${INK}, 0)`);
+        g.addColorStop(0, `rgba(${pc}, 0.55)`); g.addColorStop(1, `rgba(${pc}, 0)`);
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tmp[0], tmp[1], r * 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgb(${INK})`; ctx.beginPath(); ctx.arc(tmp[0], tmp[1], r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgb(${pc})`; ctx.beginPath(); ctx.arc(tmp[0], tmp[1], r, 0, Math.PI * 2); ctx.fill();
         if (p.hub && !reduce) {
           const ph = (clock * 0.6) % 1;
           ctx.strokeStyle = `rgba(${INK}, ${0.6 * (1 - ph)})`; ctx.lineWidth = 1;
@@ -318,7 +323,8 @@ export default function Globe({
         const showLabel = p.small ? zoom > 2.5 && focusId === p.region : tmp[2] > 0.15;
         if (showLabel) {
           ctx.font = `500 ${p.small ? fs : fs}px "IBM Plex Sans", system-ui, sans-serif`;
-          ctx.fillStyle = `rgba(${INK}, ${Math.min(1, tmp[2] * 2)})`;
+          // the target market's label uses a lighter turquoise so it stays readable on the turquoise fill
+          ctx.fillStyle = `rgba(${p.region === TARGET ? "140, 222, 232" : pc}, ${Math.min(1, tmp[2] * 2)})`;
           ctx.textAlign = p.left ? "right" : "left";
           const lx = p.left ? tmp[0] - r - 7 : tmp[0] + r + 7;
           ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeStyle = `rgba(${LABEL_HALO}, 0.85)`; ctx.strokeText(p.label, lx, tmp[1]);
