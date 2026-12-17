@@ -105,7 +105,7 @@ export const standFor = {
     {
       title: "Vetted suppliers, not a directory",
       body: "Anyone can put together a list of suppliers. What matters is knowing which ones deliver what they promise. We check suppliers before we introduce them to you.",
-      practice: "We confirm company registration, product certifications (CE marking/MDR where required), delivery track record and after-sales support. If a supplier doesn’t meet the standard, they don’t get introduced.",
+      practice: "We confirm company registration, product certifications and registrations (CE marking and EU MDR in Europe, NAFDAC registration in Nigeria, where required), delivery track record and after-sales support. If a supplier doesn’t meet the standard, they don’t get introduced.",
     },
     {
       title: "Fair to both sides",

@@ -6,7 +6,7 @@ import { vetting } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Standards",
-  description: "Medixis is not a directory. How we assess medical equipment suppliers before matching them to a clinic, and how we handle compliance and data.",
+  description: "Medixis is not a directory. How we assess medical equipment suppliers before matching them to a clinic, and how we work within EU MDR, NAFDAC and GDPR requirements.",
   alternates: { canonical: "/standards/" },
 };
 
@@ -34,8 +34,8 @@ export default function Standards() {
         </div>
       </section>
 
-      <Chapter id="compliance" eyebrow="Compliance" title="Regulation we work within." tone="mist">
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+      <Chapter id="compliance" eyebrow="Compliance" title="Regulation we work within, in Europe and Nigeria." tone="mist">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Reveal className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
             <h3 className="text-h3">GDPR</h3>
             <p className="mt-3 text-muted">How we collect, store and process personal data from buyers, suppliers and partners. Our GDPR documentation is being finalised; our <Link href="/privacy/" className="text-accent underline underline-offset-4">privacy policy</Link> sets out how we handle personal data today.</p>
@@ -43,6 +43,10 @@ export default function Standards() {
           <Reveal delay={0.08} className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
             <h3 className="text-h3">EU Medical Device Regulation (MDR)</h3>
             <p className="mt-3 text-muted">The applicable requirements for medical devices we help place with healthcare providers in the EU. All suppliers we work with comply with the EU MDR.</p>
+          </Reveal>
+          <Reveal delay={0.16} className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
+            <h3 className="text-h3">NAFDAC registration (Nigeria)</h3>
+            <p className="mt-3 text-muted">Medical devices imported into or sold in Nigeria must be registered with NAFDAC, the National Agency for Food and Drug Administration and Control. For requests from Nigeria, we check that the equipment and supplier meet NAFDAC registration requirements.</p>
           </Reveal>
         </div>
         <p className="mt-10 max-w-2xl text-muted">
