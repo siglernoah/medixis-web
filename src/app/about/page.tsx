@@ -3,8 +3,10 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import WhereWeWork from "@/components/about/WhereWeWork";
 import ContactDiagram from "@/components/about/ContactDiagram";
+import { WhatsAppIcon, waLink } from "@/components/nigeria/whatsapp";
+import { nigeria } from "@/content/nigeria";
 import Reveal from "@/components/Reveal";
-import { asset, mission, standFor, threeSides, vision, whoWeAre, whyMedixis } from "@/lib/site";
+import { asset, site, mission, standFor, threeSides, vision, whoWeAre, whyMedixis } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -162,6 +164,34 @@ export default function About() {
       </section>
 
       <WhereWeWork />
+
+      {/* NIGERIA — short offer for private clinics in our target market */}
+      <section id="nigeria" aria-labelledby="nigeria-title" className="chapter scroll-mt-16">
+        <div className="container-content grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow">{nigeria.eyebrow}</p>
+            <h2 id="nigeria-title" className="text-h2 mt-4 max-w-[18ch]">{nigeria.title}</h2>
+            <p className="mt-5 max-w-md font-semibold text-ink">{nigeria.positioning}</p>
+            <p className="mt-3 max-w-md text-muted">{nigeria.pitch}</p>
+            <a href={waLink("Hello Medixis, I would like equipment options for my clinic in Nigeria.")} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-white hover:bg-ink/85 sm:w-auto">
+              <WhatsAppIcon /> WhatsApp {site.whatsapp}<span className="sr-only"> (opens WhatsApp)</span>
+            </a>
+          </Reveal>
+          <ul className="grid gap-4">
+            {nigeria.offer.map((o, i) => (
+              <Reveal as="li" key={o.title} delay={i * 0.06} className="flex gap-4 rounded-[var(--radius-panel)] border border-ink/10 p-6">
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="h-6 w-6 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="10" cy="10" r="8.5" strokeWidth="1.5" /><path d="M6.5 10.2l2.4 2.4 4.6-5" />
+                </svg>
+                <div>
+                  <h3 className="text-[1.25rem] leading-tight">{o.title}</h3>
+                  <p className="mt-2 text-[1rem] text-muted">{o.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

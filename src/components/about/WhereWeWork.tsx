@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Globe from "@/components/Globe";
 import Reveal from "@/components/Reveal";
@@ -126,9 +125,13 @@ export default function WhereWeWork() {
               {region.text.map((t, i) => <p key={i}>{t}</p>)}
             </div>
             {region.id === "nigeria" && (
-              <Link href="/nigeria/" className="mt-5 inline-flex min-h-11 items-center font-semibold text-turquoise underline decoration-turquoise/40 underline-offset-4 hover:decoration-turquoise">
+              <button
+                type="button"
+                onClick={() => { close(); window.setTimeout(() => document.getElementById("nigeria")?.scrollIntoView({ behavior: "smooth" }), 250); }}
+                className="mt-5 inline-flex min-h-11 items-center font-semibold text-turquoise underline decoration-turquoise/40 underline-offset-4 hover:decoration-turquoise"
+              >
                 See our offer for clinics in Nigeria →
-              </Link>
+              </button>
             )}
             {region.sources.length > 0 && <div className="mt-6 border-t border-white/15 pt-5">
               <h4 className="text-small font-semibold text-white">Sources</h4>

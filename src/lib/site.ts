@@ -34,7 +34,6 @@ export const site = {
 
 export const nav = [
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/nigeria/", label: "Nigeria" },
   { href: "/suppliers/", label: "For suppliers" },
   { href: "/standards/", label: "Standards" },
   { href: "/about/", label: "About" },
