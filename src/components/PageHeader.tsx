@@ -1,6 +1,6 @@
 import Reveal from "./Reveal";
 
-export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: React.ReactNode; lead?: string }) {
+export default function PageHeader({ eyebrow, title, lead, children }: { eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="on-dark relative mb-[clamp(4rem,8vw,7rem)] overflow-hidden bg-ink">
       <div className="container-content relative pb-20 pt-24 md:pb-28 md:pt-36">
@@ -8,6 +8,7 @@ export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; 
           <p className="text-small font-semibold text-turquoise">{eyebrow}</p>
           <h1 className="text-h1 mt-5 max-w-[18ch] font-semibold text-white">{title}</h1>
           {lead && <p className="text-lead mt-8 max-w-[38rem] text-on-dark-muted">{lead}</p>}
+          {children}
         </Reveal>
       </div>
     </header>

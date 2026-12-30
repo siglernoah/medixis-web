@@ -35,7 +35,5 @@ To serve the site from a sub-folder instead of the domain root, build with `BASE
 
 ## Before replacing the live site
 
-- The site has no partner portal or login. If the old site's partner portal / CRM is retired when this
-  site replaces it, existing partners should be told; any old `/partner-portal` links will no longer work.
 - Forms open the visitor's email app addressed to contact@medixisgroup.com
   (`src/components/MailtoForm.tsx`). Swap in a form service there if needed.

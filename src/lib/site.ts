@@ -13,6 +13,8 @@ export const site = {
   description:
     "Medixis finds and vets medical equipment quotes for private clinics and hospitals. It's free for clinics: suppliers pay us a commission, not you.",
   email: "contact@medixisgroup.com",
+  whatsapp: "+45 93 90 36 60",
+  whatsappHref: "4593903660", // digits only, for wa.me links
   phone: "+45 93 90 36 60",
   phoneHref: "+4593903660",
   // Home base. No city confirmed yet, so only the country is shown.
@@ -32,6 +34,7 @@ export const site = {
 
 export const nav = [
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/nigeria/", label: "Nigeria" },
   { href: "/suppliers/", label: "For suppliers" },
   { href: "/standards/", label: "Standards" },
   { href: "/about/", label: "About" },
@@ -105,7 +108,7 @@ export const standFor = {
     {
       title: "Vetted suppliers, not a directory",
       body: "Anyone can put together a list of suppliers. What matters is knowing which ones deliver what they promise. We check suppliers before we introduce them to you.",
-      practice: "We confirm company registration, product certifications and registrations (CE marking and EU MDR in Europe, NAFDAC registration in Nigeria, where required), delivery track record and after-sales support. If a supplier doesn’t meet the standard, they don’t get introduced.",
+      practice: "We confirm company registration, product certifications (CE marking and EU MDR where required), delivery track record and after-sales support. If a supplier doesn’t meet the standard, they don’t get introduced.",
     },
     {
       title: "Fair to both sides",
