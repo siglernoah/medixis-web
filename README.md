@@ -35,5 +35,10 @@ To serve the site from a sub-folder instead of the domain root, build with `BASE
 
 ## Before replacing the live site
 
-- Forms open the visitor's email app addressed to contact@medixisgroup.com
-  (`src/components/MailtoForm.tsx`). Swap in a form service there if needed.
+- Forms: by default they open the visitor's email app addressed to contact@medixisgroup.com. To have
+  forms send directly instead, create a free form at a service such as Formspree, paste its form URL into
+  `formEndpoint` in `src/lib/site.ts`, rebuild, and add the service to the privacy policy (section 7.2(d)).
+  If the service is ever unreachable, forms fall back to the email app automatically.
+- The Nigeria section on the About page uses WhatsApp (+45 93 90 36 60), set in `src/lib/site.ts`.
+- The privacy policy PDF in `public/` is generated from the /privacy/ page (print styles in globals.css);
+  regenerate it whenever the policy text in `src/content/privacy.ts` changes.

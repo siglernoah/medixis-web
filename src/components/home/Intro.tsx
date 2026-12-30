@@ -2,11 +2,13 @@ import Logo from "@/components/Logo";
 
 /**
  * Homepage intro, 4.5 s. Plays once per browser session on a full page load; skipped for
- * reduced motion, repeat visits in the same session, client-side navigation and when JS is off.
+ * reduced motion, phones, slow or data-saver connections, repeat visits in the same session,
+ * client-side navigation and when JS is off.
  * Pure CSS after the tiny inline script decides whether to play, so it paints immediately.
  */
 const decide = `(function(){try{var h=document.documentElement;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('mx-intro')){return;}
+var c=navigator.connection||{};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width: 767px)').matches||c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')||sessionStorage.getItem('mx-intro')){return;}
 sessionStorage.setItem('mx-intro','1');h.classList.add('intro');
 setTimeout(function(){h.classList.remove('intro');},4550);}catch(e){}})();`;
 

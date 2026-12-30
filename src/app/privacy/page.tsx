@@ -22,7 +22,7 @@ function T({ text }: { text: string }) {
 
 /** Bold the clause number ("1.1", "(a)") and a short lead-in label ("Controller.") if present. */
 function Para({ text }: { text: string }) {
-  const m = text.match(/^(\d+\.\d+)\s+(?:([A-Z][A-Za-z -]{2,40}\.)\s+)?(.*)$/s);
+  const m = text.match(/^(\d+\.\d+)\s+(?:([A-Z][A-Za-z-]*(?: [A-Za-z-]+){0,2}\.)\s+)?(.*)$/s); // lead-in label: at most 3 words
   if (!m) return <p><T text={text} /></p>;
   return (
     <p>
@@ -90,11 +90,11 @@ export default function Privacy() {
             <a
               href={asset("/medixis-privacy-policy.pdf")}
               download
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink hover:border-ink/40"
+              className="print:hidden mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink hover:border-ink/40"
             >
-              Download PDF <span className="text-muted">(78 KB)</span>
+              Download PDF <span className="text-muted">(115 KB)</span>
             </a>
-            <nav aria-label="Contents" className="mt-8 hidden lg:block">
+            <nav aria-label="Contents" className="print:hidden mt-8 hidden lg:block">
               <p className="text-small font-semibold text-ink">Contents</p>
               <ol className="mt-3 space-y-1.5 text-small">
                 {privacySections.map((s) => (

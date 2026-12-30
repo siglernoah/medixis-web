@@ -13,6 +13,9 @@ export const site = {
   description:
     "Medixis finds and vets medical equipment quotes for private clinics and hospitals. It's free for clinics: suppliers pay us a commission, not you.",
   email: "contact@medixisgroup.com",
+  // Free form service (e.g. a Formspree form URL like https://formspree.io/f/xxxxxxx). Empty = forms open
+  // the visitor's email app instead. When set, add the service to the privacy policy (section 7.2(d)).
+  formEndpoint: "",
   whatsapp: "+45 93 90 36 60",
   whatsappHref: "4593903660", // digits only, for wa.me links
   phone: "+45 93 90 36 60",
@@ -117,7 +120,7 @@ export const standFor = {
     {
       title: "We do what we say",
       body: "In healthcare procurement, trust is the real currency. It’s built slowly and lost quickly. We’d rather promise less and deliver every time.",
-      practice: "One named contact for your request, replies within 24–48 hours, and a straight answer when we can’t help.",
+      practice: "One named contact for your request, replies within two working days, and a straight answer when we can’t help.",
     },
     {
       title: "Better equipment where it matters most",
