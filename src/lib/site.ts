@@ -179,6 +179,22 @@ export const faqs = [
     q: "Is it only for large equipment?",
     a: "No. As well as larger equipment, we can source consumables and smaller items.",
   },
+  {
+    q: "Who handles shipping and customs?",
+    a: "This is agreed for each order between you, the supplier and the importer. Your quotation will state who is responsible for each stage. Medixis helps coordinate the process but does not act as the importer.",
+  },
+  {
+    q: "Who pays import duties?",
+    a: "Import duties and taxes are normally the buyer\u2019s responsibility. We ask for an estimate to be shown separately from the equipment price, so you can see the expected total cost. The final amount is set by customs.",
+  },
+  {
+    q: "What currency will I pay in?",
+    a: "Your quotation will state the currency and payment terms. You pay the supplier or importer named on your invoice, not Medixis.",
+  },
+  {
+    q: "How long does delivery take?",
+    a: "It depends on the equipment, production time, shipping method and customs clearance. You\u2019ll receive an estimated timeline before you pay a deposit.",
+  },
 ];
 
 export const team = [
