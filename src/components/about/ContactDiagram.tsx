@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { ACCENT, WORD } from "@/components/Logo";
 
 /**
  * Two simple diagrams, drawn left to right when scrolled into view:
@@ -7,7 +8,8 @@ import { useEffect, useRef } from "react";
  *  2. With Medixis: the clinic has one point of contact.
  * Black outlines, Arial. Horizontal on wide screens, top-to-bottom on phones.
  */
-const PARTIES = ["Manufacturer", "Supplier", "Distributor", "Logistics*", "Maintenance*"];
+const PARTIES = ["Manufacturer", "Supplier", "Distributor", "Financing partners", "Installation", "Logistics*", "Maintenance*"];
+const NAVY = "#060D17";
 const FONT = 'Arial, Helvetica, sans-serif';
 
 type Box = { x: number; y: number; w: number; h: number; label: string; strong?: boolean };
@@ -22,34 +24,39 @@ function layout(withUs: boolean, vertical: boolean) {
   const lines: { d: string; delay: number }[] = [];
   const nodeDelay: number[] = [];
   if (!vertical) {
-    // 760 x 260
-    const clinic: Box = { x: 10, y: 112, w: 140, h: 40, label: "Your clinic" };
-    const parties = PARTIES.map((label, i): Box => ({ x: 600, y: 14 + i * 49, w: 150, h: 36, label }));
+    // 760 x 274; seven parties stacked on the right, centre line at y = 135
+    const clinic: Box = { x: 10, y: 115, w: 140, h: 40, label: "Your clinic" };
+    const parties = PARTIES.map((label, i): Box => ({ x: 590, y: 6 + i * 38, w: 160, h: 30, label }));
     boxes.push(clinic); nodeDelay.push(0);
     if (withUs) {
-      const mx: Box = { x: 320, y: 110, w: 150, h: 44, label: "Medixis", strong: true };
-      lines.push({ d: curve(clinic.x + clinic.w, 132, mx.x, 132, false), delay: 0.3 });
+      const mx: Box = { x: 310, y: 112, w: 160, h: 46, label: "Medixis", strong: true };
+      lines.push({ d: curve(clinic.x + clinic.w, 135, mx.x, 135, false), delay: 0.3 });
       boxes.push(mx); nodeDelay.push(0.75);
-      parties.forEach((p, i) => { lines.push({ d: curve(mx.x + mx.w, 132, p.x, p.y + p.h / 2, false), delay: 1.05 + i * 0.08 }); boxes.push(p); nodeDelay.push(1.5 + i * 0.08); });
+      parties.forEach((p, i) => { lines.push({ d: curve(mx.x + mx.w, 135, p.x, p.y + p.h / 2, false), delay: 1.05 + i * 0.07 }); boxes.push(p); nodeDelay.push(1.5 + i * 0.07); });
     } else {
-      parties.forEach((p, i) => { lines.push({ d: curve(clinic.x + clinic.w, 132, p.x, p.y + p.h / 2, false), delay: 0.3 + i * 0.12 }); boxes.push(p); nodeDelay.push(0.9 + i * 0.12); });
+      parties.forEach((p, i) => { lines.push({ d: curve(clinic.x + clinic.w, 135, p.x, p.y + p.h / 2, false), delay: 0.3 + i * 0.12 }); boxes.push(p); nodeDelay.push(0.9 + i * 0.12); });
     }
-    return { vb: "0 0 760 264", boxes, lines, nodeDelay };
+    return { vb: "0 0 760 274", boxes, lines, nodeDelay };
   }
-  // 340 x (300 | 380), top to bottom; parties in a 3 + 2 grid
-  const bottom = withUs ? 300 : 220;
+  // 340 wide, top to bottom. Parties sit in two columns either side of a central spine,
+  // with a branch to each box, so no line passes behind another box.
+  const bottom = withUs ? 228 : 104;
   const clinic: Box = { x: 110, y: 6, w: 120, h: 40, label: "Your clinic" };
-  const grid = [[8, 0], [122, 0], [236, 0], [65, 52], [179, 52]];
-  const parties = PARTIES.map((label, i): Box => ({ x: grid[i][0], y: bottom + grid[i][1], w: 96, h: 36, label }));
+  const parties = PARTIES.map((label, i): Box => ({ x: i % 2 ? 188 : 2, y: bottom + Math.floor(i / 2) * 44, w: 150, h: 34, label }));
+  const branch = (fromY: number, p: Box, i: number) => {
+    const cy = p.y + p.h / 2, edge = i % 2 ? p.x : p.x + p.w;
+    return `M170 ${fromY} V${cy} H${edge}`;
+  };
   boxes.push(clinic); nodeDelay.push(0);
   if (withUs) {
-    const mx: Box = { x: 100, y: 136, w: 140, h: 44, label: "Medixis", strong: true };
+    const mx: Box = { x: 95, y: 136, w: 150, h: 46, label: "Medixis", strong: true };
     lines.push({ d: curve(170, 46, 170, mx.y, true), delay: 0.3 }); boxes.push(mx); nodeDelay.push(0.75);
-    parties.forEach((p, i) => { lines.push({ d: curve(170, mx.y + mx.h, p.x + p.w / 2, p.y, true), delay: 1.05 + i * 0.08 }); boxes.push(p); nodeDelay.push(1.5 + i * 0.08); });
+    parties.forEach((p, i) => { lines.push({ d: branch(mx.y + mx.h, p, i), delay: 1.05 + i * 0.07 }); boxes.push(p); nodeDelay.push(1.5 + i * 0.07); });
   } else {
-    parties.forEach((p, i) => { lines.push({ d: curve(170, 46, p.x + p.w / 2, p.y, true), delay: 0.3 + i * 0.12 }); boxes.push(p); nodeDelay.push(0.9 + i * 0.12); });
+    parties.forEach((p, i) => { lines.push({ d: branch(46, p, i), delay: 0.3 + i * 0.1 }); boxes.push(p); nodeDelay.push(0.9 + i * 0.1); });
   }
-  return { vb: `0 0 340 ${bottom + 92}`, boxes, lines, nodeDelay };
+  const rows = Math.ceil(PARTIES.length / 2);
+  return { vb: `0 0 340 ${bottom + (rows - 1) * 44 + 42}`, boxes, lines, nodeDelay };
 }
 
 function Diagram({ withUs, vertical, offset }: { withUs: boolean; vertical: boolean; offset: number }) {
@@ -62,11 +69,19 @@ function Diagram({ withUs, vertical, offset }: { withUs: boolean; vertical: bool
       ))}
       {boxes.map((b, i) => (
         <g key={i} className={`dg-node ${vertical ? "dg-v" : ""}`} style={{ "--d": `${offset + nodeDelay[i]}s` } as React.CSSProperties}>
-          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill={b.strong ? "#000" : "#fff"} stroke="#000" strokeWidth={b.strong ? 2 : 1.5} />
-          <text x={b.x + b.w / 2} y={b.y + b.h / 2} textAnchor="middle" dominantBaseline="central"
-            fontSize={b.strong ? 17 : vertical ? 12.5 : 14.5} fontWeight={b.strong || i === 0 ? 700 : 400} fill={b.strong ? "#fff" : "#000"}>
-            {b.label}
-          </text>
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill={b.strong ? NAVY : "#fff"} stroke={b.strong ? NAVY : "#000"} strokeWidth={b.strong ? 2 : 1.5} />
+          {b.strong ? (
+            // the full Medixis logo: white wordmark with the turquoise stroke
+            <svg x={b.x + b.w * 0.12} y={b.y + (b.h - b.w * 0.76 * (140 / 1102)) / 2} width={b.w * 0.76} height={b.w * 0.76 * (140 / 1102)} viewBox="190 108 1102 140" role="img" aria-label="Medixis">
+              <path d={WORD} fill="#fff" fillRule="evenodd" />
+              <path d={ACCENT} fill="#00A6BC" fillRule="evenodd" />
+            </svg>
+          ) : (
+            <text x={b.x + b.w / 2} y={b.y + b.h / 2} textAnchor="middle" dominantBaseline="central"
+              fontSize={vertical ? 12 : 14} fontWeight={i === 0 ? 700 : 400} fill="#000">
+              {b.label}
+            </text>
+          )}
         </g>
       ))}
     </svg>

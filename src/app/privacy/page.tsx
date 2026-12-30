@@ -87,13 +87,22 @@ export default function Privacy() {
             <p className="text-small text-muted">
               Medixis Group LLC · Version {privacyMeta.version}{privacyMeta.effective && <> · Effective {privacyMeta.effective}</>}
             </p>
-            <a
-              href={asset("/medixis-privacy-policy.pdf")}
-              download
-              className="print:hidden mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 px-5 font-semibold text-ink hover:border-ink/40"
-            >
-              Download PDF <span className="text-muted">(115 KB)</span>
-            </a>
+            <ul className="print:hidden mt-4 space-y-2" aria-label="Downloads">
+              {[
+                { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "115 KB" },
+                { href: "/medixis-data-protection.pdf", title: "GDPR documents overview", size: "105 KB" },
+              ].map((d) => (
+                <li key={d.href}>
+                  <a href={asset(d.href)} download className="group flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-ink/15 px-4 py-3 hover:border-ink/40">
+                    <span>
+                      <span className="block font-semibold leading-snug text-ink">{d.title}</span>
+                      <span className="block text-small text-muted">PDF · {d.size}</span>
+                    </span>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-muted group-hover:text-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
             <nav aria-label="Contents" className="print:hidden mt-8 hidden lg:block">
               <p className="text-small font-semibold text-ink">Contents</p>
               <ol className="mt-3 space-y-1.5 text-small">
@@ -105,6 +114,15 @@ export default function Privacy() {
           </aside>
 
           <article className="min-w-0 max-w-3xl">
+            <div className="print:hidden mb-10 rounded-[var(--radius-card)] border border-ink/10 bg-mist p-5 text-[1rem]">
+              <p className="font-semibold text-ink">Our data protection documents</p>
+              <p className="mt-1 text-muted">
+                The documents that guide how we handle personal data under the GDPR are summarised in our{" "}
+                <a href={asset("/medixis-data-protection.pdf")} download className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong">
+                  data protection overview (PDF, 105 KB)
+                </a>.
+              </p>
+            </div>
             {privacySections.map((s) => (
               <section key={s.n} id={`s${s.n}`} aria-labelledby={`s${s.n}-t`} className="scroll-mt-24 border-t border-ink/10 py-10 first:border-t-0 first:pt-0">
                 <h2 id={`s${s.n}-t`} className="text-[1.5rem] leading-tight">{s.n}. {s.title}</h2>
