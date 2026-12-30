@@ -1,4 +1,4 @@
-// Nigeria entry offer (Medixis, Dec 2026). Honest copy only: no NAFDAC claims, warranty lengths,
+// Nigeria entry offer (Medixis, Dec 2026). NAFDAC compliance of suppliers confirmed by Medixis. Honest copy only: no warranty lengths,
 // guaranteed savings, local service network, or counts of clinics or suppliers.
 
 export const nigeria = {
@@ -22,7 +22,7 @@ export const nigeria = {
     },
     {
       title: "Suppliers that meet Nigerian standards",
-      body: "We work only with suppliers that comply with Nigerian medical standards and regulations for the equipment they sell.",
+      body: "Our suppliers are compliant with NAFDAC standards and regulations, and with Nigerian medical standards for the equipment they sell.",
     },
   ],
 };
