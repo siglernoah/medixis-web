@@ -7,7 +7,7 @@ export default function Logo({ dark = false, className = "h-[18px] w-auto" }: { 
   return (
     <svg viewBox="190 108 1102 140" role="img" aria-label="Medixis" className={`${className} ${dark ? "text-white" : "text-[#060D17]"}`}>
       <path d={WORD} fill="currentColor" fillRule="evenodd" />
-      <path d={ACCENT} fill="#00A6BC" fillRule="evenodd" />
+      <path d={ACCENT} fill="#00A6BC" fillRule="evenodd" className="mx-accent" />
     </svg>
   );
 }

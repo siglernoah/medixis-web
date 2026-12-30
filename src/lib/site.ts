@@ -13,9 +13,11 @@ export const site = {
   description:
     "Medixis finds and vets medical equipment quotes for private clinics and hospitals. It's free for clinics: suppliers pay us a commission, not you.",
   email: "contact@medixisgroup.com",
-  // Free form service (e.g. a Formspree form URL like https://formspree.io/f/xxxxxxx). Empty = forms open
-  // the visitor's email app instead. When set, add the service to the privacy policy (section 7.2(d)).
+  // Where the quote form posts. Empty = the Cloudflare Pages Function at /api/quote (functions/api/quote.js).
   formEndpoint: "",
+  // Cloudflare Turnstile site key (public by design). Empty = no widget; the server still uses
+  // the honeypot and timing checks. The matching secret lives only in Cloudflare (TURNSTILE_SECRET).
+  turnstileSiteKey: "",
   whatsapp: "+45 93 90 36 60",
   whatsappHref: "4593903660", // digits only, for wa.me links
   phone: "+45 93 90 36 60",
@@ -70,7 +72,7 @@ export const steps = [
   {
     n: "01",
     title: "Tell us what you need",
-    body: "Describe the equipment or supplies your clinic needs, plus your timeline. No account, no fee and no obligation.",
+    body: "Describe the equipment or supplies your clinic needs, plus your timeline. No account and no obligation.",
   },
   {
     n: "02",
@@ -139,16 +141,18 @@ export const audiences = [
   { title: "Private hospitals", body: "Private hospitals that want vetted options to compare, without adding work to their purchasing staff." },
 ];
 
+// One category list for the whole site: homepage showcase, quote form and partner form.
 export const categories = [
-  { title: "Monitoring & diagnostics", body: "Patient monitors, vital-signs and diagnostic devices." },
-  { title: "Imaging equipment", body: "Including mobile X-ray units and related systems." },
-  { title: "Beds & clinical furniture", body: "For patient rooms, wards and treatment areas." },
-  { title: "Therapy & mobility", body: "Therapy, mobility and patient-handling equipment." },
-  { title: "Consumables & smaller items", body: "Everyday clinical supplies and smaller devices, not only large equipment." },
+  { title: "Ultrasound & imaging", slug: "ultrasound-imaging", body: "Ultrasound systems, mobile X-ray and related imaging." },
+  { title: "Patient monitoring & diagnostics", slug: "monitoring-diagnostics", body: "Patient monitors, vital-signs and diagnostic devices." },
+  { title: "Sterilisation", slug: "sterilisation", body: "Autoclaves and other sterilisation equipment." },
+  { title: "Laboratory", slug: "laboratory", body: "Analysers, centrifuges and everyday lab equipment." },
+  { title: "Dental", slug: "dental", body: "Dental chairs, units and equipment." },
+  { title: "Beds, furniture & mobility", slug: "beds-furniture-mobility", body: "Patient beds, clinical furniture, therapy and mobility equipment." },
+  { title: "Consumables & smaller items", slug: "consumables", body: "Everyday clinical supplies and smaller devices." },
 ];
 
-// Equipment types used by the homepage quick request card and category pills.
-export const equipmentTypes = ["Ultrasound", "Patient monitoring", "Sterilisation", "Dental", "Laboratory", "Furniture & beds", "Other"];
+export const equipmentTypes = [...categories.map((c) => c.title), "Something else"];
 
 export const faqs = [
   {
@@ -195,6 +199,15 @@ export const faqs = [
     q: "How long does delivery take?",
     a: "It depends on the equipment, production time, shipping method and customs clearance. You\u2019ll receive an estimated timeline before you pay a deposit.",
   },
+];
+
+export const homeFaqQuestions = [
+  "Why is this free?",
+  "Are you biased toward certain suppliers?",
+  "Who invoices me?",
+  "Do I have to buy anything?",
+  "Who handles shipping and customs?",
+  "How long does delivery take?",
 ];
 
 export const team = [

@@ -1,18 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import Logo from "./Logo";
-import NavSpotlight from "./NavSpotlight";
 
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
-  const menuRef = useRef<HTMLButtonElement>(null);
-  const [anchors] = useState(() => [ctaRef, menuRef]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,14 +21,13 @@ export default function Nav() {
 
   return (
     <header
-      className={`on-dark sticky top-0 z-50 overflow-x-clip border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-[var(--dur-fast)] ${
-        scrolled ? "border-white/10 bg-ink/95" : "border-transparent bg-ink"
+      className={`sticky top-0 z-50 border-b transition-colors duration-[var(--dur-fast)] ${
+        scrolled || open ? "border-line bg-paper/95 backdrop-blur-md" : "border-transparent bg-paper"
       }`}
     >
-      <NavSpotlight anchors={anchors} />
-      <nav aria-label="Main" data-theme="dark" className="container-content relative flex h-16 items-center justify-between gap-6">
+      <nav aria-label="Main" className="container-content relative flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex min-h-11 items-center" aria-label="Medixis home">
-          <Logo dark />
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-8 text-[0.9375rem] lg:flex">
@@ -43,7 +38,7 @@ export default function Nav() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`transition-colors duration-[var(--dur-fast)] hover:text-white ${active ? "text-white" : "text-on-dark-muted"}`}
+                  className={`transition-colors duration-[var(--dur-fast)] hover:text-ink ${active ? "text-ink underline decoration-accent decoration-2 underline-offset-8" : "text-muted"}`}
                 >
                   {item.label}
                 </Link>
@@ -52,42 +47,39 @@ export default function Nav() {
           })}
         </ul>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <Link
-            ref={ctaRef}
-            href="/contact/"
-            className="rounded-full border border-white px-5 py-2.5 text-[0.9375rem] font-semibold text-white transition-colors duration-[var(--dur-fast)] hover:bg-white hover:text-ink"
-          >
-            Request quotes
-          </Link>
-        </div>
+        <Link
+          href="/#request"
+          className="hidden min-h-11 items-center rounded-full bg-accent px-5 text-[0.9375rem] font-semibold text-white transition-colors duration-[var(--dur-fast)] hover:bg-accent-strong lg:inline-flex"
+        >
+          Request quotes
+        </Link>
 
         <button
-          ref={menuRef}
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="text-white">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
           </svg>
         </button>
+        <span className="intro-line" aria-hidden="true" />
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="relative border-t border-white/10 bg-ink lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-paper lg:hidden">
         <ul className="container-content flex flex-col py-4">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="block py-3 text-2xl font-semibold tracking-tight text-white">
+              <Link href={item.href} className="block py-3 font-serif text-[1.75rem] leading-tight text-ink">
                 {item.label}
               </Link>
             </li>
           ))}
-          <li className="mt-4 flex flex-wrap gap-3 border-t border-white/10 pt-6">
-            <Link href="/contact/" className="rounded-full border border-white px-5 py-3 font-semibold text-white">
+          <li className="mt-4 border-t border-line pt-6">
+            <Link href="/#request" className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-white">
               Request quotes
             </Link>
           </li>

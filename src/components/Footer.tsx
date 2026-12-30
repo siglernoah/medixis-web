@@ -15,10 +15,9 @@ const cols = [
   {
     title: "Work with us",
     links: [
-      { href: "/contact/", label: "Request quotes" },
+      { href: "/#request", label: "Request quotes" },
       { href: "/services/", label: "Services" },
       { href: "/suppliers/", label: "For suppliers" },
-      { href: "/partners/", label: "Partner programme" },
     ],
   },
 ];
@@ -43,7 +42,7 @@ function InstagramIcon() {
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="navy on-dark border-t border-white/10">
+    <footer className="navy on-dark">
       <div className="container-content grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo dark />
