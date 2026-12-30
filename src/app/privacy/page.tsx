@@ -90,7 +90,7 @@ export default function Privacy() {
             <ul className="print:hidden mt-4 space-y-2" aria-label="Downloads">
               {[
                 { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "115 KB" },
-                { href: "/medixis-data-protection.pdf", title: "GDPR documents overview", size: "115 KB" },
+                { href: "/medixis-data-protection.pdf", title: "GDPR documents overview", size: "138 KB" },
               ].map((d) => (
                 <li key={d.href}>
                   <a href={asset(d.href)} download className="group flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-ink/15 px-4 py-3 hover:border-ink/40">
@@ -119,7 +119,7 @@ export default function Privacy() {
               <p className="mt-1 text-muted">
                 The documents that guide how we handle personal data under the GDPR are summarised in our{" "}
                 <a href={asset("/medixis-data-protection.pdf")} download className="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong">
-                  data protection overview (PDF, 115 KB)
+                  data protection overview (PDF, 138 KB)
                 </a>.
               </p>
             </div>
