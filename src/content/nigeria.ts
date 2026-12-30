@@ -20,5 +20,9 @@ export const nigeria = {
       title: "Installation and service",
       body: "Each quote names who installs the equipment and who services it, so you know who to call before you buy.",
     },
+    {
+      title: "Suppliers that meet Nigerian standards",
+      body: "We work only with suppliers that comply with Nigerian medical standards and regulations for the equipment they sell.",
+    },
   ],
 };
