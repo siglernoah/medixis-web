@@ -89,7 +89,7 @@ export default function Process() {
             <p className="eyebrow">How it works</p>
             <h2 id="process-title" className="text-h2 mt-4 max-w-[16ch]">Three simple steps.</h2>
           </div>
-          <p className="max-w-sm text-muted">No account, no fee, no obligation. The supplier invoices you directly, and Medixis never sends you a bill.</p>
+          <p className="max-w-sm text-muted">No account, no fee, no obligation. The supplier or importer invoices you directly, and Medixis never sends you a bill.</p>
         </div>
         {/* Heartbeat progress line: draws (and un-draws) through two pulses as you scroll */}
         <div className="relative mt-12 h-14 w-full" aria-hidden="true">

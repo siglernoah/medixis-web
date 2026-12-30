@@ -14,7 +14,7 @@ const handled = [
   { title: "Sourcing", body: "We do the supplier legwork: finding suppliers that can deliver what your clinic has asked for." },
   { title: "Vetting & matching", body: "We assess suppliers and match them to your needs. We are not a directory that leaves the checking to you." },
   { title: "Quotes side by side", body: "You see the options compared on price, warranty, service and delivery, so the differences are clear." },
-  { title: "You choose", body: "You make the final decision. The supplier invoices you directly, and Medixis never sends you a bill." },
+  { title: "You choose", body: "You make the final decision. The supplier or importer invoices you directly, and Medixis never sends you a bill." },
 ];
 
 export default function Services() {

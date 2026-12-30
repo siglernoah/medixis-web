@@ -112,9 +112,9 @@ export default function ContactDiagram() {
   return (
     <div ref={ref} className="dg mx-auto mt-16 grid max-w-4xl gap-6">
       {block(false, 0, "Without an intermediary", "The clinic contacts and manages every party itself.")}
-      {block(true, 1.6, "With Medixis", "One point of contact. We deal with everyone else.")}
+      {block(true, 1.6, "With Medixis", "One point of contact. We coordinate with everyone else.")}
       <p className="text-left text-[0.9rem] text-black/70" style={{ fontFamily: FONT }}>
-        * Logistics and maintenance depend on the supplier and how they prefer to handle them.
+        * Logistics and maintenance are agreed for each order. Your quotation states who is responsible for each stage; Medixis does not act as the importer.
       </p>
     </div>
   );

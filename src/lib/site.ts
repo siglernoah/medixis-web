@@ -80,7 +80,7 @@ export const steps = [
   {
     n: "03",
     title: "You compare and choose",
-    body: "You see the options side by side and make the final decision. The supplier invoices you directly.",
+    body: "You see the options side by side and make the final decision. The supplier or importer invoices you directly.",
   },
 ];
 
@@ -161,7 +161,7 @@ export const faqs = [
   },
   {
     q: "Who invoices me?",
-    a: "The supplier you choose invoices you directly, and you pay them directly. Medixis does not invoice clinics.",
+    a: "The supplier or importer named on your quotation invoices you directly, and you pay them directly. Medixis does not invoice clinics.",
   },
   {
     q: "What if I already have a quote?",

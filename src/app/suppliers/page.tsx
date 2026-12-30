@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const points = [
   { title: "Qualified buyers", body: "We bring you private clinics and hospitals with a real, described need. Not lists, not cold leads." },
   { title: "Commission on completed deals only", body: "You pay Medixis a commission when a deal completes. Nothing before that." },
-  { title: "You invoice the clinic", body: "Your commercial relationship is with the clinic. You quote, deliver and invoice them directly." },
+  { title: "You invoice the clinic", body: "Your commercial relationship is with the clinic. You quote and invoice them directly, and your quotation states who handles each stage of shipping, customs and delivery." },
   { title: "Fair competition", body: "Clinics choose on fit: price, warranty, service and delivery. Good offers win." },
 ];
 

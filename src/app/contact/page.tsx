@@ -14,7 +14,7 @@ const promises = [
   "Free for clinics. Suppliers pay us, not you.",
   "We do the supplier legwork.",
   "You see vetted options and make the final choice.",
-  "The supplier invoices you directly.",
+  "The supplier or importer invoices you directly.",
 ];
 
 export default function Contact() {
