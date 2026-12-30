@@ -89,7 +89,7 @@ export default function Privacy() {
             </p>
             <ul className="print:hidden mt-4 space-y-2" aria-label="Downloads">
               {[
-                { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "115 KB" },
+                { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "108 KB" },
                 { href: "/medixis-data-protection.pdf", title: "GDPR documents overview", size: "138 KB" },
               ].map((d) => (
                 <li key={d.href}>

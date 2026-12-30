@@ -40,5 +40,5 @@ To serve the site from a sub-folder instead of the domain root, build with `BASE
   `formEndpoint` in `src/lib/site.ts`, rebuild, and add the service to the privacy policy (section 7.2(d)).
   If the service is ever unreachable, forms fall back to the email app automatically.
 - The Nigeria section on the About page uses WhatsApp (+45 93 90 36 60), set in `src/lib/site.ts`.
-- The privacy policy PDF in `public/` is generated from the /privacy/ page (print styles in globals.css);
-  regenerate it whenever the policy text in `src/content/privacy.ts` changes.
+- The privacy policy PDF in `public/medixis-privacy-policy.pdf` is supplied by Medixis (replace the file to update it).
+  The /privacy/ page text lives separately in `src/content/privacy.ts`.
