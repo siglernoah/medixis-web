@@ -89,7 +89,7 @@ export default function Privacy() {
             </p>
             <ul className="print:hidden mt-4 space-y-2" aria-label="Downloads">
               {[
-                { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "108 KB" },
+                { href: "/medixis-privacy-policy.pdf", title: "Privacy policy", size: "115 KB" },
               ].map((d) => (
                 <li key={d.href}>
                   <a href={asset(d.href)} download className="group flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-ink/15 px-4 py-3 hover:border-ink/40">

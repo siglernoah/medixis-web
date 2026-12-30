@@ -6,7 +6,7 @@ import { vetting } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Standards",
-  description: "Medixis is not a directory. How we assess medical equipment suppliers before matching them to a clinic, and how we work within EU MDR and GDPR requirements.",
+  description: "Medixis is not a directory. How we assess medical equipment suppliers before matching them to a clinic, and how we work within GDPR, NAFDAC and EU MDR requirements.",
   alternates: { canonical: "/standards/" },
 };
 
@@ -35,10 +35,14 @@ export default function Standards() {
       </section>
 
       <Chapter id="compliance" eyebrow="Compliance" title="Regulation we work within." tone="mist">
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Reveal className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
             <h3 className="text-h3">GDPR</h3>
             <p className="mt-3 text-muted">How we collect, store and process personal data from buyers, suppliers and partners. We have GDPR documentation in place, and our <Link href="/privacy/" className="text-accent underline underline-offset-4">privacy policy</Link> sets out how we handle personal data today.</p>
+          </Reveal>
+          <Reveal delay={0.04} className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
+            <h3 className="text-h3">NAFDAC</h3>
+            <p className="mt-3 text-muted">Nigeria&rsquo;s National Agency for Food and Drug Administration and Control regulates medical devices in Nigeria. Our suppliers are compliant with NAFDAC standards and regulations.</p>
           </Reveal>
           <Reveal delay={0.08} className="rounded-[var(--radius-panel)] border border-white/15 p-8 md:p-10">
             <h3 className="text-h3">EU Medical Device Regulation (MDR)</h3>
